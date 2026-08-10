@@ -168,6 +168,7 @@ public class LanguageTests
             "Ruby",
             "Rust",
             "Scala",
+            "Swift",
             "TSX",
             "TypeScript",
             "Verilog",
@@ -177,7 +178,6 @@ public class LanguageTests
         {
             languageNames.AddRange([
                 "OCaml",
-                "Swift",
                 "TOML",
                 "TSQ",
             ]);
