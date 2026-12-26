@@ -27,7 +27,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           submodules: true
       - name: Install prerequisites (Linux)
@@ -37,7 +37,7 @@ jobs:
           sudo apt-get install -y ${{ matrix.packages }}
       - name: Setup MSBuild (Windows)
         if: ${{ contains(matrix.os, 'windows') }}
-        uses: microsoft/setup-msbuild@v2
+        uses: microsoft/setup-msbuild@v3
       - name: Build native libraries (Windows)
         if: ${{ contains(matrix.os, 'windows') }}
         working-directory: tree-sitter-native
@@ -52,7 +52,7 @@ jobs:
         run: make RID=${{ matrix.rid }} CC=${{ matrix.cross-cc }}
       - name: Archive build artifacts
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: runtimes-${{ matrix.rid }}
           path: build
@@ -73,9 +73,9 @@ jobs:
       DOTNET_CLI_TELEMETRY_OPTOUT: 1
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
       - name: Download native tree-sitter libraries
-        uses: actions/download-artifact@v5
+        uses: actions/download-artifact@v8
         with:
           name: runtimes-${{ matrix.rid }}
           path: build
@@ -94,9 +94,9 @@ jobs:
       DOTNET_CLI_TELEMETRY_OPTOUT: 1
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
       - name: Download native tree-sitter libraries
-        uses: actions/download-artifact@v5
+        uses: actions/download-artifact@v8
         with:
           path: build
           merge-multiple: true
@@ -104,7 +104,7 @@ jobs:
         working-directory: src
         run: dotnet pack
       - name: Archive NuGet package
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: nuget-package
           path: src/bin/Release/*.nupkg
@@ -118,11 +118,11 @@ jobs:
       contents: write
     steps:
       - name: Download NuGet package
-        uses: actions/download-artifact@v5
+        uses: actions/download-artifact@v8
         with:
           name: nuget-package
       - name: Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: TreeSitter.DotNet.*.nupkg
       - name: Publish
